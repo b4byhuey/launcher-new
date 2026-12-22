@@ -210,7 +210,7 @@ final class Recs {
         Map<String, Boolean> have = new HashMap<>();   // one look per app, not per title (this runs every 15 s)
         for (Pick p : picks) {
             if ((kind == null || kind.equals(p.kind))
-                    && (!p.detailed || (p.pkg != null && have.computeIfAbsent(p.pkg, this::installed)))) list.add(p);   // app missing: skip
+                    && (!p.detailed || (p.pkg != null && isInstalled(have, p.pkg)))) list.add(p);   // app missing: skip
         }
         if (list.isEmpty()) return list;
         long hour = System.currentTimeMillis() / 3600_000L;
@@ -427,7 +427,7 @@ final class Recs {
         for (Pick p : wanted()) if (hasImage(p) && seen.add(franchise(p.title))) out.add(p);
         Map<String, Boolean> have = new HashMap<>();
         for (Pick p : picks) {
-            if (p.detailed && p.pkg != null && have.computeIfAbsent(p.pkg, this::installed) && hasImage(p)
+            if (p.detailed && p.pkg != null && isInstalled(have, p.pkg) && hasImage(p)
                     && seen.add(franchise(p.title))) out.add(p);
         }
         return out;
@@ -636,7 +636,7 @@ final class Recs {
             }
         }
         if (p.app != null) parts.add(SERVICE_NAME.get(p.app));
-        p.meta = String.join(" · ", parts);
+        p.meta = android.text.TextUtils.join(" · ", parts);
         p.detailed = true;
     }
 
@@ -1164,7 +1164,7 @@ final class Recs {
         }
         int minutes = o.optInt("runtime");
         if (minutes > 0) parts.add(runtime(minutes));
-        p.info = String.join(" · ", parts);
+        p.info = android.text.TextUtils.join(" · ", parts);
         // The age rating where you live (else the US one); for Upcoming, the release day there
         JSONArray countries = o.optJSONObject("release_dates") == null ? null : o.optJSONObject("release_dates").optJSONArray("results");
         String us = "";
@@ -1499,5 +1499,12 @@ final class Recs {
         int n;
         while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
         return out.toString(StandardCharsets.UTF_8.name());
+    }
+
+    /** Map.computeIfAbsent is API 24+. */
+    private boolean isInstalled(java.util.Map<String, Boolean> have, String pkg) {
+        Boolean v = have.get(pkg);
+        if (v == null) have.put(pkg, v = installed(pkg));
+        return v;
     }
 }

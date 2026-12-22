@@ -402,7 +402,7 @@ final class Dashboard {
      * A care action from the settings drawer (the same ones as the page's): free, cache, home, reboot. `done` gets a
      * short result on the main thread ("7" apps stopped, "" otherwise).
      */
-    static void careFrom(Context c, String action, java.util.function.Consumer<String> done) {
+    static void careFrom(Context c, String action, Consumer<String> done) {
         synchronized (Dashboard.class) {
             if (instance == null) instance = new Dashboard(c.getApplicationContext());
         }

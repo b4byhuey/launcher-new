@@ -15,7 +15,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
-import java.util.function.Supplier;
 
 /**
  * Fonts and text for the home screen, the screensaver and the settings. Font: Inter (variable, assets/fonts, SIL OFL),
@@ -57,7 +56,7 @@ final class Ui {
 
     /** Inter at an optical size (14 = text, 32 = display) and weight; the system font if the file is missing. */
     private static Typeface font(AssetManager a, int opticalSize, int weight) {
-        if (has(a, FONT)) {
+        if (Build.VERSION.SDK_INT >= 26 && has(a, FONT)) {
             try {
                 Typeface t = new Typeface.Builder(a, FONT)
                         .setFontVariationSettings("'opsz' " + opticalSize + ", 'wght' " + weight).build();
@@ -65,7 +64,8 @@ final class Ui {
             } catch (RuntimeException ignored) {
             }
         }
-        return Typeface.create(Typeface.DEFAULT, weight, false);
+        if (Build.VERSION.SDK_INT >= 28) return Typeface.create(Typeface.DEFAULT, weight, false);
+        return Typeface.create(Typeface.DEFAULT, weight >= 600 ? Typeface.BOLD : Typeface.NORMAL);
     }
 
     private static final String FONT = "fonts/InterVariable.ttf";

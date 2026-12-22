@@ -45,7 +45,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.function.Consumer;
 
 /**
  * The home screen, styled after the Apple TV app with the macOS 27 glass:
@@ -3090,6 +3089,10 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
             if (!HomeApps.open(activity, it, this, x, y, rw, rh)) showToast(Ui.tr("Não deu para abrir ", "Couldn't open ") + it.label + ".");
         };
         boolean dark = night >= 0.5f;
+        if (android.os.Build.VERSION.SDK_INT < 26) {   // no PixelCopy for windows: plain glass
+            go.run();
+            return;
+        }
         try {
             View root = activity.getWindow().getDecorView();
             // A quarter-size copy: PixelCopy scales it on the GPU, and the blur has a sixteenth of the pixels to go through

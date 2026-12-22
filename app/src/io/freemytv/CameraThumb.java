@@ -30,7 +30,6 @@ import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-import java.util.function.Consumer;
 
 /**
  * A still picture from the CCTV camera for its shelf tile. The camera's own snapshot doesn't work (HTTP 500) and

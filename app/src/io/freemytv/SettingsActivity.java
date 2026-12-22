@@ -1627,7 +1627,7 @@ public class SettingsActivity extends Activity {
         }
 
         /** A one-line text dialog with the TV's keyboard; `done` gets what was typed. */
-        private void askText(String title, String hint, String value, int input, java.util.function.Consumer<String> done) {
+        private void askText(String title, String hint, String value, int input, Consumer<String> done) {
             EditText field = new EditText(activity);
             field.setSingleLine(true);
             field.setInputType(input);

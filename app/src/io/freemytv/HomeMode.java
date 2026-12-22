@@ -225,7 +225,7 @@ final class HomeMode {
             list.add(REMOTE_SERVICE);
         }
         adb.shell(list.isEmpty() ? "settings delete secure enabled_accessibility_services"
-                : "settings put secure enabled_accessibility_services '" + String.join(":", list) + "'");
+                : "settings put secure enabled_accessibility_services '" + android.text.TextUtils.join(":", list) + "'");
         if (on) adb.shell("settings put secure accessibility_enabled 1");
         else if (list.isEmpty() && state(c).optBoolean("accessibilityWasOff")) adb.shell("settings put secure accessibility_enabled 0");
         AppLog.w("remote buttons service " + (on ? "on" : "off"));
@@ -378,7 +378,7 @@ final class HomeMode {
                 List<String> problems = new ArrayList<>(failed);
                 if (!homeOk) problems.add(Ui.tr("o Início original", "the original home screen"));
                 notice(c, Ui.tr("Modo original, mas não consegui religar: ", "Original mode, but I couldn't turn back on: ")
-                        + String.join(", ", problems) + ".");
+                        + android.text.TextUtils.join(", ", problems) + ".");
             }
             busy(c, Ui.tr("Medindo o Início original…", "Measuring the original home screen…"));
             measureHomeTime(c, adb, ORIGINAL);
@@ -503,7 +503,7 @@ final class HomeMode {
             }
             if (!fixed.isEmpty()) {
                 notice(app, (updated ? Ui.tr("A atualização da TV religou ", "The TV update turned back on ")
-                        : Ui.tr("Desliguei o que faltava: ", "Turned off what was missing: ")) + String.join(", ", fixed) + ".");
+                        : Ui.tr("Desliguei o que faltava: ", "Turned off what was missing: ")) + android.text.TextUtils.join(", ", fixed) + ".");
             } else if (updated) {
                 notice(app, Ui.tr("A TV foi atualizada; o Weatherglass TV continua igual.", "The TV was updated; Weatherglass TV is still on."));
             }
@@ -811,7 +811,7 @@ final class HomeMode {
         for (String pkg : sorted(disabled)) if (pkg.matches("[\\w.]+")) list.add(pkg);
         try {
             adb.shell(list.isEmpty() ? "settings delete global " + RECORD
-                    : "settings put global " + RECORD + " " + String.join(",", list));
+                    : "settings put global " + RECORD + " " + android.text.TextUtils.join(",", list));
         } catch (IOException e) {
             AppLog.w("could not save the record of what we turned off: " + e.getMessage());
         }

@@ -29,7 +29,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.nio.ByteBuffer;
-import java.util.function.Consumer;
 
 /**
  * The CCTV camera live, in a popup over the home screen: a rounded 16:9 window in the middle, the rest dimmed. Our own

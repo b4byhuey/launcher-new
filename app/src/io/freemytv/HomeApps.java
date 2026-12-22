@@ -368,7 +368,7 @@ final class HomeApps {
             if (!all && state != TvInputManager.INPUT_STATE_CONNECTED) continue;
             CharSequence custom = null;
             try {
-                custom = info.loadCustomLabel(c);
+                if (android.os.Build.VERSION.SDK_INT >= 24) custom = info.loadCustomLabel(c);
             } catch (RuntimeException ignored) {
             }
             String reported = devices.containsKey(info.getId()) ? devices.get(info.getId()) : "";
@@ -428,7 +428,10 @@ final class HomeApps {
         }
         Collections.sort(items, (a, b) -> a.label.toLowerCase(Locale.ROOT).compareTo(b.label.toLowerCase(Locale.ROOT)));
         synchronized (HomeApps.class) {
-            TILES.keySet().removeIf(k -> k.contains(".") && !seen.contains(k));
+            for (java.util.Iterator<String> i = TILES.keySet().iterator(); i.hasNext(); ) {
+            String k = i.next();
+            if (k.contains(".") && !seen.contains(k)) i.remove();
+        }
         }
         items.add(special(c, SETTINGS, "freemytv-settings", "ArsyanTV", "sparkles"));
         return items;
@@ -901,7 +904,7 @@ final class HomeApps {
         if (icon == null) return b;
         int size = Math.round(TILE_H * 0.56f);
         float left = (TILE_W - size) / 2f, top = (TILE_H - size) / 2f;
-        if (icon instanceof AdaptiveIconDrawable) {
+        if (android.os.Build.VERSION.SDK_INT >= 26 && icon instanceof AdaptiveIconDrawable) {
             // Adaptive icon: the layers clipped to a squircle, like an Apple icon.
             AdaptiveIconDrawable a = (AdaptiveIconDrawable) icon;
             Path clip = new Path();

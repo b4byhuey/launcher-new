@@ -24,7 +24,7 @@ final class Prefs {
     /** Remote keys we handle, with the app each opens until the user picks another. Codes read from the TCL's log. */
     static final int KEY_NETFLIX = 4062, KEY_YOUTUBE = 190, KEY_PRIME = 4099, KEY_TCL_CHANNEL = 4020;
     /** The Netflix button on Vestel TVs and Formovie projectors: STEM_1, which the TV hands to its Netflix key receiver (dumpsys window policy). */
-    static final int KEY_STEM_NETFLIX = KeyEvent.KEYCODE_STEM_1;
+    static final int KEY_STEM_NETFLIX = 265;   // KeyEvent.KEYCODE_STEM_1 (API 24)
     /** KTC's (NextStar) Tabii button: BUTTON_8, which the TV hands to its hot-key receiver (its log: "keycode = 195"). */
     static final int KEY_KTC_TABII = KeyEvent.KEYCODE_BUTTON_8;
     /** Sony's app buttons, as SONY_KEY + scan code (read from a BRAVIA's log; the key codes are shared). */
@@ -47,9 +47,19 @@ final class Prefs {
     @SuppressWarnings("deprecation")
     private static int mode = Context.MODE_PRIVATE;
 
+    private static String processName() {
+        if (android.os.Build.VERSION.SDK_INT >= 28) return android.app.Application.getProcessName();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader("/proc/self/cmdline"))) {
+            String line = r.readLine();
+            return line == null ? null : line.trim();   // NUL-padded
+        } catch (java.io.IOException e) {
+            return null;
+        }
+    }
+
     static void init(Context c) {
         app = c.getApplicationContext();
-        String process = android.app.Application.getProcessName();
+        String process = processName();
         if (process != null && !process.endsWith(":home")) mode = Context.MODE_PRIVATE | Context.MODE_MULTI_PROCESS;
         migrateKeys();   // before anything reads the button choices
         Ui.applyLanguage();   // the language picked on the TV, now that it can be read

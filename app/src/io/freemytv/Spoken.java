@@ -110,7 +110,7 @@ final class Spoken extends AccessibilityNodeProvider {
         info.setBoundsInScreen(bounds);
         info.setEnabled(true);
         info.setVisibleToUser(true);
-        info.setImportantForAccessibility(true);
+        if (android.os.Build.VERSION.SDK_INT >= 24) info.setImportantForAccessibility(true);
         info.setFocusable(true);
         info.setFocused(focused);
         info.setClickable(clickable);
